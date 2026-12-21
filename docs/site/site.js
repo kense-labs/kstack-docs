@@ -3090,6 +3090,7 @@
 
     function setLinkedAnnotation(splitEl, annId) {
       if (!splitEl) return;
+      splitEl.classList.toggle("has-linked", !!annId);
       var els = splitEl.querySelectorAll("[data-ann-id]");
       for (var i = 0; i < els.length; i++) {
         var el = els[i];

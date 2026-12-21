@@ -184,6 +184,8 @@ def render_scrolly_walkthrough(root, zh, embedded=False):
     doc_base = f"{root}docs/zh/" if zh else f"{root}docs/"
     arch_href = f"{doc_base}architecture.html"
 
+    # Progressive 6-step code evolution: shared lines intentionally persist across adjacent steps
+    # so the FLIP Magic-Move engine glides them cleanly while new `+` lines morph in!
     scrolly_steps = [
         (
             "fit",
@@ -194,29 +196,37 @@ def render_scrolly_walkthrough(root, zh, embedded=False):
                 _t(zh, "覆盖 BF16 / FP8 / AWQ / GPTQ / GGUF 全量化体量估算", "Covers BF16, FP8, AWQ, GPTQ & GGUF weight/KV sizing"),
                 _t(zh, "自动避开外部进程占卡（foreign GPU）与致命 XID 故障卡", "Excludes externally occupied GPUs and fatal-XID quarantined cards"),
             ],
-            "src/domain/model_fit.k",
+            "src/application/serve_pipeline.k",
             "Domain · VRAM Fit",
             "k",
             f"{doc_base}models.html",
             f"{doc_base}strategies.html",
             _t(zh, "第 1 步 · 显存与 TP 度数自动规划", "Step 1 · VRAM & Tensor-Parallel Fit"),
             _t(zh, "Qwen2.5-32B (64 GB) -> 2x H100 (tp=2, headroom=16 GB) OK", "Qwen2.5-32B (64 GB) -> 2x H100 (tp=2, headroom=16 GB) OK"),
-            [3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-            [4, 7, 10],
+            [8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+            [9, 10, 11, 15, 16],
             {
-                4: (_t(zh, "plan_fit(...)", "plan_fit(...)"), _t(zh, "纯领域函数无 I/O，同时驱动控制台显存拟合卡片与调度器准入校验", "Pure domain logic driving both console VRAM fit badges and scheduler admission")),
-                10: (_t(zh, "out.tp_degree", "out.tp_degree"), _t(zh, "自动对齐 1/2/4/8 张量并行度，并注入 vLLM --tensor-parallel-size 或 SGLang --tp", "Aligns to 1/2/4/8 TP degree and maps to vLLM --tensor-parallel-size or SGLang --tp")),
+                11: (_t(zh, "model_fit::plan_fit", "model_fit::plan_fit"), _t(zh, "纯领域函数无 I/O，同时驱动控制台显存拟合徽章与调度器准入校验", "Pure domain logic driving both console VRAM fit badges and scheduler admission")),
+                15: (_t(zh, "plan.tp_degree", "plan.tp_degree"), _t(zh, "自动对齐 1/2/4/8 张量并行度，并注入 vLLM --tensor-parallel-size 或 SGLang --tp", "Aligns to 1/2/4/8 TP degree and maps to vLLM --tensor-parallel-size or SGLang --tp")),
             },
-            """import src.domain.model_fit;
+            """import kstack.prelude;
+import src.domain.model_fit;
 
-fn plan_model_fit(weight_gb: i64, ctx_kv_gb: i64, per_gpu_gb: i64, gpus: i64) -> bool {
-    let required_gb = weight_gb + ctx_kv_gb + 2;
+fn deploy_and_serve(
+    db: const kboot_orm::Db&, dep: const Deployment&,
+    nodes: const scheduler_plan::NodeCand[:],
+) -> i32 {
+    // 1. Automatic VRAM & Tensor-Parallel (TP) fit (Z3-proven bounded)
+    let required_gb = dep.weight_gb + dep.ctx_kv_gb + 2;
     var plan = model_fit::FitPlan { .. };
-    if !model_fit::plan_fit(required_gb, per_gpu_gb, gpus, plan) {
-        return false;
+    if !model_fit::plan_fit(required_gb, dep.per_gpu_gb, dep.gpus, plan) {
+        return 422;
     }
     // plan.tp_degree in {1, 2, 4, 8}, plan.headroom_gb >= 0
-    return plan.tp_degree <= gpus && plan.headroom_gb >= 0;
+    if plan.tp_degree > dep.gpus || plan.headroom_gb < 0 {
+        return 422;
+    }
+    return 200;
 }""",
         ),
         (
@@ -228,32 +238,39 @@ fn plan_model_fit(weight_gb: i64, ctx_kv_gb: i64, per_gpu_gb: i64, gpus: i64) ->
                 _t(zh, "支持 10 种 yield_policy（evict / sleep / preempt / yield_on_demand 等）", "Supports 10 unified yield policies (evict, sleep, preempt, yield_on_demand...)"),
                 _t(zh, "受 Z3 显存守恒定理与多节点配额 TLA+ 规约守护", "Verified by Z3 VRAM conservation and multi-node scheduling TLA+ specs"),
             ],
-            "src/domain/scheduler_plan.k",
+            "src/application/serve_pipeline.k",
             "Domain · Scheduler",
             "k",
             f"{doc_base}strategies.html",
             f"{doc_base}architecture.html",
             _t(zh, "第 2 步 · 放置决策与优先级让位", "Step 2 · Placement & Priority Yield"),
             _t(zh, "placement=pack -> node-h100-02 (free 48 GB) · yield_victim=none", "placement=pack -> node-h100-02 (free 48 GB) · yield_victim=none"),
-            [3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-            [5, 8, 11],
+            [3, 14, 15, 16, 17, 18, 19],
+            [3, 15, 16, 17, 18],
             {
-                5: (_t(zh, "pick_node(policy, ...)", "pick_node(policy, ...)"), _t(zh, "spread 选剩余显存最多节点，pack 选紧凑贴合节点，dedicated 要求独占无共享", "spread picks freest node, pack bin-packs tightest fit, dedicated requires exclusive host")),
-                8: (_t(zh, "select_yield_victim", "select_yield_victim"), _t(zh, "仅从允许让位的低优部署中挑选最小显存缺口，保证高优核心推理零中断", "Evicts or sleeps only lower-priority yieldable workloads with minimal VRAM waste")),
+                15: (_t(zh, "scheduler_plan::pick_node", "scheduler_plan::pick_node"), _t(zh, "spread 选剩余显存最多节点，pack 选紧凑贴合节点，dedicated 要求独占无共享", "spread picks freest node, pack bin-packs tightest fit, dedicated requires exclusive host")),
+                17: (_t(zh, "select_yield_victim", "select_yield_victim"), _t(zh, "仅从允许让位的低优部署中挑选最小显存缺口，保证高优核心推理零中断", "Evicts or sleeps only lower-priority yieldable workloads with minimal VRAM waste")),
             },
-            """import src.domain.scheduler_plan;
+            """import kstack.prelude;
+import src.domain.model_fit;
+import src.domain.scheduler_plan;
 
-fn schedule_replica(policy: const u8[:], req_vram_gb: i64,
-                    nodes: const scheduler_plan::NodeCand[:],
-                    yields: const scheduler_plan::YieldCand[:]) -> i64 {
-    let idx = scheduler_plan::pick_node(policy, req_vram_gb, nodes);
-    if idx >= 0 { return idx; }
-    let victim = scheduler_plan::select_yield_victim(req_vram_gb, 0, yields);
-    if victim >= 0 {
-        // Trigger sleep/evict on victim before retrying placement
-        return victim;
+fn deploy_and_serve(
+    db: const kboot_orm::Db&, dep: const Deployment&,
+    nodes: const scheduler_plan::NodeCand[:],
+) -> i32 {
+    let required_gb = dep.weight_gb + dep.ctx_kv_gb + 2;
+    var plan = model_fit::FitPlan { .. };
+    if !model_fit::plan_fit(required_gb, dep.per_gpu_gb, dep.gpus, plan) {
+        return 422;
     }
-    return -1;
+    // 2. Multi-node placement (spread / pack / dedicated) & yield
+    var target = scheduler_plan::pick_node(dep.placement, required_gb, nodes);
+    if target < 0 {
+        target = scheduler_plan::select_yield_victim(required_gb, dep.yields);
+        if target < 0 { return 503; }
+    }
+    return 200;
 }""",
         ),
         (
@@ -272,24 +289,35 @@ fn schedule_replica(policy: const u8[:], req_vram_gb: i64,
             f"{doc_base}hardware-and-clouds.html",
             _t(zh, "第 3 步 · 引擎参数编译与异构设备挂载", "Step 3 · Engine CLI & Device Mounts"),
             _t(zh, "engine=sglang -> --tp 2 --context-length 65536 (K3s hostPath /models)", "engine=sglang -> --tp 2 --context-length 65536 (K3s hostPath /models)"),
-            [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
-            [4, 7, 10, 12],
+            [3, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+            [3, 13, 14, 15, 16, 17, 19, 21],
             {
-                4: (_t(zh, "6 大引擎统一映射", "6-Engine Flag Mapping"), _t(zh, "vLLM (--tensor-parallel-size)、SGLang (--tp)、llama.cpp (--ctx-size)、MindIE 各自独立安全翻译", "Translates vLLM, SGLang, llama.cpp, MindIE, kstack-embeddings & Diffusers safely")),
-                10: (_t(zh, "异构设备挂载", "Vendor Device Mounts"), _t(zh, "自动挂载 NVIDIA --gpus、AMD/海光 /dev/kfd+/dev/dri、昇腾 /dev/davinci0 及 K3s 模型 hostPath", "Mounts NVIDIA --gpus, AMD/Hygon /dev/kfd+/dev/dri, Ascend /dev/davinci0 & K3s hostPath")),
+                13: (_t(zh, "6 大引擎统一映射", "6-Engine Flag Mapping"), _t(zh, "vLLM (--tensor-parallel-size)、SGLang (--tp)、llama.cpp (--ctx-size)、MindIE 各自独立安全翻译", "Translates vLLM, SGLang, llama.cpp, MindIE, kstack-embeddings & Diffusers safely")),
+                17: (_t(zh, "mount_devices(...)", "mount_devices(...)"), _t(zh, "自动挂载 NVIDIA --gpus、AMD/海光 /dev/kfd+/dev/dri、昇腾 /dev/davinci0 及 K3s 模型 hostPath", "Mounts NVIDIA --gpus, AMD/Hygon /dev/kfd+/dev/dri, Ascend /dev/davinci0 & K3s hostPath")),
+                21: (_t(zh, "launch_replica(...)", "launch_replica(...)"), _t(zh, "新实例以 starting 态启动，由探活收敛为 healthy 并支持镜像滚动更新", "Boots replica as starting, converges via health probe & stale-image rolling update")),
             },
-            """import src.infrastructure.engine_orchestrator;
+            """import kstack.prelude;
+import src.domain.scheduler_plan;
+import src.infrastructure.engine_orchestrator;
+import src.infrastructure.serving_ops;
 
-// Clean per-engine flag mapping (vLLM / SGLang / llama.cpp / MindIE / Diffusers)
-let tp_flag = if engine == "sglang" { "--tp" } else { "--tensor-parallel-size" };
-let ctx_flag = if engine == "sglang" { "--context-length" }
-    else if is_llama { "--ctx-size" } else { "--max-model-len" };
-
-// Vendor-aware container device mounts (Docker / Podman / K3s / KRun)
-if vendor == "amd" || vendor == "rocm" || vendor == "hygon" {
-    mount_devices("/dev/kfd", "/dev/dri");
-} else if vendor == "ascend" || engine == "mindie" {
-    mount_devices("/dev/davinci0", "/dev/davinci_manager");
+fn deploy_and_serve(
+    db: const kboot_orm::Db&, dep: const Deployment&,
+    nodes: const scheduler_plan::NodeCand[:],
+) -> i32 {
+    var target = scheduler_plan::pick_node(dep.placement, required_gb, nodes);
+    if target < 0 { return 503; }
+    // 3. Clean 6-engine flag mapping (vLLM / SGLang / llama.cpp / MindIE)
+    let tp_flag = if dep.engine == "sglang" { "--tp" } else { "--tensor-parallel-size" };
+    let ctx_flag = if dep.engine == "sglang" { "--context-length" }
+        else if dep.engine == "llama_cpp" { "--ctx-size" } else { "--max-model-len" };
+    if dep.vendor == "amd" || dep.vendor == "rocm" || dep.vendor == "hygon" {
+        engine_orchestrator::mount_devices("/dev/kfd", "/dev/dri");
+    } else if dep.vendor == "ascend" || dep.engine == "mindie" {
+        engine_orchestrator::mount_devices("/dev/davinci0", "/dev/davinci_manager");
+    }
+    let sc = engine_orchestrator::launch_replica(db, target, tp_flag, ctx_flag);
+    return sc;
 }""",
         ),
         (
@@ -308,26 +336,35 @@ if vendor == "amd" || vendor == "rocm" || vendor == "hygon" {
             f"{doc_base}gateway.html",
             _t(zh, "第 4 步 · 前缀亲和路由与 vLLM / SGLang PD 分离", "Step 4 · Prefix-Cache Routing & PD Disaggregation"),
             _t(zh, "policy=pd_disagg -> Prefill(p-01) -> kv_transfer_params -> Decode(d-02) -> SSE", "policy=pd_disagg -> Prefill(p-01) -> kv_transfer_params -> Decode(d-02) -> SSE"),
-            [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
-            [4, 7, 11],
+            [2, 4, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+            [2, 4, 12, 13, 14, 16, 19],
             {
-                4: (_t(zh, "strip_top_level_json_keys", "strip_top_level_json_keys"), _t(zh, "剥离外部伪造的 KV 传输与优先级键，消除 Prefill 请求体重复键", "Prevents client spoofing of kv_transfer_params / bootstrap_room / priority")),
-                7: (_t(zh, "HRW / PD 路由决策", "HRW / PD Selection"), _t(zh, "prefix_cache 用 Rendezvous 一致性哈希最大化 KV 命中率；pd_disagg 自动拆分 Prefill/Decode 候选池", "HRW maximizes KV-cache hits across replica scaling; pd_disagg splits Prefill & Decode pools")),
-                11: (_t(zh, "独立 SSE 透传", "Detached SSE Stream"), _t(zh, "仅在发包前连接失败(-2)时故障转移，绝不对非幂等 POST 发包后盲目重试", "Fails over only on pre-send connect/TLS failure (-2); never replays post-send POST")),
+                12: (_t(zh, "strip_top_level_json_keys", "strip_top_level_json_keys"), _t(zh, "剥离外部伪造的 KV 传输与优先级键，消除 Prefill 请求体重复键", "Prevents client spoofing of kv_transfer_params / bootstrap_room / priority")),
+                13: (_t(zh, "serving_ops::select_route", "serving_ops::select_route"), _t(zh, "prefix_cache 用 Rendezvous 一致性哈希最大化 KV 命中率；pd_disagg 自动拆分 Prefill/Decode 候选池", "HRW maximizes KV-cache hits across replica scaling; pd_disagg splits Prefill & Decode pools")),
+                19: (_t(zh, "proxy_stream_to_client", "proxy_stream_to_client"), _t(zh, "仅在发包前连接失败(-2)时故障转移，绝不对非幂等 POST 发包后盲目重试", "Fails over only on pre-send connect/TLS failure (-2); never replays post-send POST")),
             },
-            """import src.domain.route_selector;
+            """import kstack.prelude;
+import src.domain.route_selector;
+import src.infrastructure.serving_ops;
 import src.infrastructure.upstream_client;
 
-strip_top_level_json_keys(raw_body, clean_body); // Strip spoofed KV/bootstrap keys
-let route = serving_ops::select_route(db, dep_id, policy, aff_key, clean_body);
-if route.is_pd && route.prefill_url.len > 0 {
-    // vLLM 2-stage kv_transfer_params OR SGLang concurrent bootstrap_room
-    dispatch_pd_prefill(db, route, clean_body, decode_body_buf);
-}
-serving_ops::instance_inflight_inc(db, inst_u); // Lock-free atomic counter
-let sc = upstream_client::proxy_stream_to_client(db, ep_url, method, eff_path,
-    req_ct, hdrs, eff_body, client_sock, r_hdrs, tmo_ms, want_sse, stats, ct, out);
-serving_ops::instance_inflight_dec(db, inst_u);""",
+fn forward_inference(
+    db: const kboot_orm::Db&, dep_id: i64,
+    policy: const u8[:], raw_body: const u8[:], client_sock: i64,
+) -> i32 {
+    // 4. Strip spoofed KV/bootstrap keys & select HRW / PD route
+    var clean_body: u8[>..] = [];
+    strip_top_level_json_keys(raw_body, clean_body);
+    let route = serving_ops::select_route(db, dep_id, policy, clean_body);
+    if route.is_pd && route.prefill_url.len > 0 {
+        // vLLM 2-stage kv_transfer_params OR SGLang concurrent bootstrap_room
+        dispatch_pd_prefill(db, route, clean_body);
+    }
+    serving_ops::instance_inflight_inc(db, route.decode_url);
+    let sc = upstream_client::proxy_stream_to_client(db, route, clean_body, client_sock);
+    serving_ops::instance_inflight_dec(db, route.decode_url);
+    return sc;
+}""",
         ),
         (
             "wake",
@@ -338,33 +375,42 @@ serving_ops::instance_inflight_dec(db, inst_u);""",
                 _t(zh, "默认 120s（最高 600s）就绪等待，250ms 指数退避健康探针", "120s default (600s max) ready wait with 250ms backoff health polling"),
                 _t(zh, "WakeSingleFlightWaiters.tla 形式化证明零重复唤醒与零误回退", "Formally proved in WakeSingleFlightWaiters.tla (zero double-wake or waiter race)"),
             ],
-            "src/infrastructure/serving_ops.k",
+            "src/application/v1_gateway.k",
             "Lifecycle · Wake-on-Req",
             "k",
             f"{doc_base}strategies.html",
             f"{doc_base}verification.html",
             _t(zh, "第 5 步 · 单飞唤醒与 Waiter-Safe 超时守卫", "Step 5 · Single-Flight Wake & Waiter Safety"),
             _t(zh, "sleeping -> waking (1x /wake_up, 8 waiters joined) -> awake (200 OK)", "sleeping -> waking (1x /wake_up, 8 waiters joined) -> awake (200 OK)"),
-            [3, 4, 5, 6, 7, 8, 9, 10, 11],
-            [4, 7, 10],
+            [2, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+            [2, 11, 12, 14, 15, 16, 18],
             {
-                4: (_t(zh, "单飞唤醒锁", "Single-Flight Wake"), _t(zh, "CAS 原子置位 waking 并并发唤醒全部休眠副本，避免雪崩式重复触发 /wake_up", "Atomic waking transition wakes replicas once without thundering herd")),
-                10: (_t(zh, "other_waiters == 0", "other_waiters == 0"), _t(zh, "仅当无其他活跃等待请求时才回退 sleeping，彻底杜绝并发超时互相踩踏", "Reverts waking -> sleeping ONLY when no other active waiter remains")),
+                11: (_t(zh, "claim_single_flight_wake", "claim_single_flight_wake"), _t(zh, "CAS 原子置位 waking 并并发唤醒全部休眠副本，避免雪崩式重复触发 /wake_up", "Atomic waking transition wakes replicas once without thundering herd")),
+                15: (_t(zh, "release_waiter_and_count == 0", "release_waiter_and_count == 0"), _t(zh, "仅当无其他活跃等待请求时才回退 sleeping，彻底杜绝并发超时互相踩踏", "Reverts waking -> sleeping ONLY when no other active waiter remains")),
             },
-            """import src.domain.sleep_wake;
+            """import kstack.prelude;
+import src.domain.sleep_wake;
+import src.domain.route_selector;
+import src.infrastructure.serving_ops;
 
-fn ensure_awake_for_request(db: const kboot_orm::Db&, dep_id: i64, timeout_ms: i64) -> bool {
-    if claim_single_flight_wake(dep_id) {
-        wake_all_sleeping_replicas(db, dep_id); // POST /wake_up on engine endpoints
+fn forward_inference(
+    db: const kboot_orm::Db&, dep_id: i64,
+    policy: const u8[:], raw_body: const u8[:], client_sock: i64,
+) -> i32 {
+    // 5. Single-flight Wake-on-Request (WakeSingleFlightWaiters.tla)
+    if sleep_wake::claim_single_flight_wake(dep_id) {
+        serving_ops::wake_all_sleeping_replicas(db, dep_id);
     }
-    if poll_until_healthy(db, dep_id, timeout_ms, 250) {
-        mark_deployment_awake(db, dep_id);
-        return true;
+    if !serving_ops::poll_until_healthy(db, dep_id, 120000, 250) {
+        if sleep_wake::release_waiter_and_count(dep_id) == 0 {
+            serving_ops::revert_waking_to_sleeping(db, dep_id);
+        }
+        return 503;
     }
-    if release_waiter_and_count(dep_id) == 0 {
-        revert_waking_to_sleeping(db, dep_id); // Waiter-safe TLA+ invariant
-    }
-    return false;
+    strip_top_level_json_keys(raw_body, clean_body);
+    let route = serving_ops::select_route(db, dep_id, policy, clean_body);
+    let sc = upstream_client::proxy_stream_to_client(db, route, clean_body, client_sock);
+    return sc;
 }""",
         ),
         (
@@ -376,31 +422,42 @@ fn ensure_awake_for_request(db: const kboot_orm::Db&, dep_id: i64, timeout_ms: i
                 _t(zh, "零动态 SQL（185 文件静态扫描）、O(1) 256 KiB 流式上传与 AEAD 密钥加密", "Zero dynamic SQL (185 files scanned), O(1) streaming upload & AEAD sealed secrets"),
                 _t(zh, "52 路由 + 133 组件实时 Chromium E2E 100% 绿灯，支持 30 秒回滚切流", "52 routes & 133 components 100% live Chromium E2E with verified 30s rollback"),
             ],
-            "specs/tla/KStackRbacAdminBoundary.tla",
+            "src/application/v1_gateway.k · TLA+",
             "TLA+ · 86 Specs · 48 Z3",
             "k",
             f"{doc_base}verification.html",
             f"{doc_base}hardware-and-clouds.html",
             _t(zh, "第 6 步 · 86 套 TLA+ 不变式 + 48 项 Z3 边界证明", "Step 6 · 86 TLA+ Invariants + 48 Z3 Proofs"),
             _t(zh, "TLC: 86/86 KStack specs PASS (400 invs, 351 counterexamples) · Z3: 48/48 PASS", "TLC: 86/86 KStack specs PASS (400 invs, 351 counterexamples) · Z3: 48/48 PASS"),
-            [3, 4, 5, 6, 7, 8, 9, 10, 11],
-            [5, 8, 10],
+            [2, 6, 7, 8, 13, 14, 15],
+            [2, 6, 7, 8, 13, 14],
             {
-                5: (_t(zh, "EffectiveAdmin(m, r)", "EffectiveAdmin(m, r)"), _t(zh, "源码锚定 rest_api_v1.k：仅单用户 Kense 原生开发态放行，多用户/Go 迁移/standalone 严格 Fail-Closed", "Source-anchored to rest_api_v1.k: fail-closed across Go-migrated, multi-user & standalone DBs")),
-                10: (_t(zh, "NoTokenScopeBypass", "NoTokenScopeBypass"), _t(zh, "联合 Z3 #46 证明 platform_token 权限格 read < write < admin 严格单调不可越权", "Paired with Z3 #46 proving read < write < admin token scope monotonicity")),
+                7: (_t(zh, "EffectiveAdmin(mode, role)", "EffectiveAdmin(mode, role)"), _t(zh, "源码锚定 rest_api_v1.k：仅单用户 Kense 原生开发态放行，多用户/Go 迁移/standalone 严格 Fail-Closed", "Source-anchored to rest_api_v1.k: fail-closed across Go-migrated, multi-user & standalone DBs")),
+                13: (_t(zh, "satisfies_scope (NoTokenScopeBypass)", "satisfies_scope (NoTokenScopeBypass)"), _t(zh, "联合 Z3 #46 证明 platform_token 权限格 read < write < admin 严格单调不可越权", "Paired with Z3 #46 proving read < write < admin token scope monotonicity")),
             },
-            """// Source-anchored formal safety boundary (rest_api_v1.k + platform_token.k)
-// Verified by TLC (351 negative counterexamples) & Z3 SMT (48 runtime proofs)
+            """import kstack.prelude;
+import src.domain.platform_token;
+import src.domain.sleep_wake;
+import src.infrastructure.serving_ops;
 
-EffectiveAdmin(mode, role) ==
-    (role = "admin") \\/ (mode = "native_single")
-
-TokenSatisfies(scope, routeKind) ==
-    (scope = "admin") \\/ (scope = "write" /\\ routeKind /= "admin")
-    \\/ (scope = "read" /\\ routeKind = "read")
-
-NoNonAdminPrivilegeEscalation == ~escalationViolation
-NoTokenScopeBypass            == ~tokenScopeViolation""",
+// 6. Fail-closed RBAC & Token Lattice (KStackRbacAdminBoundary.tla + Z3 #46)
+// EffectiveAdmin(mode, role) == (role = "admin") \\/ (mode = "native_single")
+// TokenSatisfies(scope, kind) == (scope = "admin") \\/ (scope = "write" /\\ kind /= "admin")
+fn forward_inference(
+    db: const kboot_orm::Db&, dep_id: i64,
+    policy: const u8[:], raw_body: const u8[:], client_sock: i64,
+) -> i32 {
+    if !platform_token::satisfies_scope(req_scope, "write") {
+        return 403; // NoTokenScopeBypass: read < write < admin
+    }
+    if sleep_wake::claim_single_flight_wake(dep_id) {
+        serving_ops::wake_all_sleeping_replicas(db, dep_id);
+    }
+    strip_top_level_json_keys(raw_body, clean_body);
+    let route = serving_ops::select_route(db, dep_id, policy, clean_body);
+    let sc = upstream_client::proxy_stream_to_client(db, route, clean_body, client_sock);
+    return sc;
+}""",
         ),
     ]
 
@@ -463,8 +520,8 @@ NoTokenScopeBypass            == ~tokenScopeViolation""",
     return f"""<section class="{sec_cls}" data-kb-scrolly aria-label="{_t(zh, "推理栈滚动交互导览", "Interactive inference stack walkthrough")}">
     <div class="k-section-head">
       <div>
-        <h2>{_t(zh, "向下滚动，逐层拆解 KStack 纯 K 推理与调度内核", "Scroll through the stack — from VRAM fit to PD disaggregation")}</h2>
-        <p class="k-section-note">{_t(zh, "从显存拟合、多节点放置让位、6 大推理引擎启动、HRW 前缀路由与 PD 分离、单飞 Wake-on-Request 到 86 套 TLA+ 形式化边界，点击或滚动左侧步骤卡片实时联动右侧源码与批注。", "Walk through VRAM/TP fitting, multi-node placement & yield, 6-engine orchestration, HRW prefix-cache & PD disaggregation, single-flight Wake-on-Request, and 86 TLA+ specs — scroll or click any step to morph the live code stage.")}</p>
+        <h2>{_t(zh, "向下滚动，代码随推理与调度架构逐行流畅变幻", "Scroll through the stack — code morphs line-by-line")}</h2>
+        <p class="k-section-note">{_t(zh, "对齐 KBoot / klang 的 Spotlight 聚光灯与 FLIP 逐行变形动效：滚动或点击左侧步骤卡片，公共代码行平滑滑移至新位置，新增 + 行柔亮展开；右侧文档批注栏以引导线精准锚定关键代码行，保持代码区纯净连续。", "Aligned with KBoot & klang's Spotlight and FLIP line-morphing choreography: scroll or click any step on the left to glide shared lines into place and animate + additions, while right-side margin comments anchor cleanly to key lines with leader connectors so the code stays uninterrupted.")}</p>
       </div>
       {head_link}
     </div>
