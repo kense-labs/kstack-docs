@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="530" viewBox="0 0 1000 530" role="img" aria-labelledby="title description">
+  <title id="title">纯 K 节点 Agent · 双协议复用隧道、P2P 中继与 O(1) 流式存储</title>
+  <desc id="description">单条 WebSocket 复用控制 RPC、实时日志、POSIX PTY 与大文件 P2P 分发 · 自动兼容 Go yamux v0</desc>
+  <rect width="1000" height="530" rx="14" fill="#F8F6F0"/>
+  <g font-family="Menlo, SFMono-Regular, Consolas, -apple-system, PingFang SC, sans-serif">
+    <rect x="36" y="24" width="928" height="42" rx="8" fill="#141413" stroke="none"/>
+    <text x="54" y="51" fill="#FDFCF9" font-size="18.5" text-anchor="start" font-weight="700">纯 K 节点 Agent · 双协议复用隧道、P2P 中继与 O(1) 流式存储</text>
+    <text x="36" y="90" fill="#645F56" font-size="14" text-anchor="start">单条 WebSocket 复用控制 RPC、实时日志、POSIX PTY 与大文件 P2P 分发 · 自动兼容 Go yamux v0</text>
+    <g>
+      <rect x="36" y="114" width="300" height="178" rx="8" fill="#141413" stroke="#141413" stroke-width="1.2"/>
+      <text x="186.0" y="148.0" fill="#FDFCF9" font-size="14.5" text-anchor="middle" font-weight="700">stack-models · Agent Hub</text>
+      <text x="186.0" y="169.0" fill="#D4CDC0" font-size="12" text-anchor="middle">/api/v1/agent/connect (WSS/WS)</text>
+      <text x="186.0" y="190.0" fill="#D4CDC0" font-size="12" text-anchor="middle">SHA-256 节点令牌认证 + 会话围栏</text>
+      <text x="186.0" y="211.0" fill="#D4CDC0" font-size="12" text-anchor="middle">MAX_AGENTS=256 · MAX_UNAUTH_WS=16</text>
+      <text x="186.0" y="232.0" fill="#D4CDC0" font-size="12" text-anchor="middle">自动识别 KM (agent_mux) / yamux v0</text>
+      <text x="186.0" y="253.0" fill="#D4CDC0" font-size="12" text-anchor="middle">256 KiB 滑动流控窗口 (WINDOW_UPDATE)</text>
+      <text x="186.0" y="274.0" fill="#D4CDC0" font-size="12" text-anchor="middle">state.sync 下发 Go 兼容 DesiredState</text>
+    </g>
+    <path d="M336 172H396" fill="none" stroke="#394DF2" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="389,168 396,172 389,176" fill="none" stroke="#394DF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M396 224H336" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="343,220 336,224 343,228" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="396" y="114" width="240" height="178" rx="8" fill="#FDFCF9" stroke="#394DF2" stroke-width="1.2"/>
+      <text x="516.0" y="148.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">14 路二进制复用流 + 40 RPC</text>
+      <text x="516.0" y="169.0" fill="#645F56" font-size="12" text-anchor="middle">ctrl · telemetry · logtail</text>
+      <text x="516.0" y="190.0" fill="#645F56" font-size="12" text-anchor="middle">terminal (Go proto/terminal.go)</text>
+      <text x="516.0" y="211.0" fill="#645F56" font-size="12" text-anchor="middle">tunnel (DNS SSRF 防护)</text>
+      <text x="516.0" y="232.0" fill="#645F56" font-size="12" text-anchor="middle">peer.relay.send / receive</text>
+      <text x="516.0" y="253.0" fill="#645F56" font-size="12" text-anchor="middle">model/image read &amp; write</text>
+      <text x="516.0" y="274.0" fill="#645F56" font-size="12" text-anchor="middle">agent.upgrade (灰度升级)</text>
+    </g>
+    <path d="M636 172H684" fill="none" stroke="#394DF2" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="677,168 684,172 677,176" fill="none" stroke="#394DF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M684 224H636" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="643,220 636,224 643,228" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="684" y="114" width="280" height="178" rx="8" fill="#FDFCF9" stroke="#141413" stroke-width="1.2"/>
+      <text x="824.0" y="148.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">kstack-agent（纯 K 节点守护）</text>
+      <text x="824.0" y="169.0" fill="#645F56" font-size="12" text-anchor="middle">KSTACK_TOKEN_FILE 零命令行泄密</text>
+      <text x="824.0" y="190.0" fill="#645F56" font-size="12" text-anchor="middle">realpath 路径沙箱 + 0700 PTY 桥</text>
+      <text x="824.0" y="211.0" fill="#645F56" font-size="12" text-anchor="middle">Docker / Podman / KRun 镜像与容器</text>
+      <text x="824.0" y="232.0" fill="#645F56" font-size="12" text-anchor="middle">断线自动清理 .part 残片</text>
+      <text x="824.0" y="253.0" fill="#645F56" font-size="12" text-anchor="middle">7 厂商加速卡实时探针 + dmesg XID</text>
+      <text x="824.0" y="274.0" fill="#645F56" font-size="12" text-anchor="middle">与旧 Go Agent 混合集群零停机共存</text>
+    </g>
+    <path d="M186 292V326" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="182,319 186,326 190,319" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M516 292V326" fill="none" stroke="#394DF2" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="512,319 516,326 520,319" fill="none" stroke="#394DF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M824 292V326" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="820,319 824,326 828,319" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="36" y="326" width="300" height="120" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="186.0" y="361.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">OCI v2 镜像代理与校验缓存</text>
+      <text x="186.0" y="382.0" fill="#645F56" font-size="12" text-anchor="middle">401 Bearer 自动续期 · 凭证隔离</text>
+      <text x="186.0" y="403.0" fill="#645F56" font-size="12" text-anchor="middle">真 SHA-256 Digest 校验零伪造</text>
+      <text x="186.0" y="424.0" fill="#645F56" font-size="12" text-anchor="middle">Pull Proxy · 跨节点 image.pull RPC</text>
+    </g>
+    <g>
+      <rect x="350" y="326" width="300" height="120" rx="8" fill="#FDFCF9" stroke="#394DF2" stroke-width="1.2"/>
+      <text x="500.0" y="361.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">多源模型下载与节点 P2P 传输</text>
+      <text x="500.0" y="382.0" fill="#645F56" font-size="12" text-anchor="middle">HF / ModelScope / URL / S3 断点续传</text>
+      <text x="500.0" y="403.0" fill="#645F56" font-size="12" text-anchor="middle">跨源 3xx 自动剥离 Authorization</text>
+      <text x="500.0" y="424.0" fill="#645F56" font-size="12" text-anchor="middle">节点间直连 / 隧道 P2P 权重同步</text>
+    </g>
+    <g>
+      <rect x="664" y="326" width="300" height="120" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="814.0" y="361.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">O(1)-RAM 流式存储与 206 Range</text>
+      <text x="814.0" y="382.0" fill="#645F56" font-size="12" text-anchor="middle">&gt;1 MiB 上传 256 KiB 固定缓冲直写</text>
+      <text x="814.0" y="403.0" fill="#645F56" font-size="12" text-anchor="middle">fseeko O(1) 随机/后缀 Range + 416</text>
+      <text x="814.0" y="424.0" fill="#645F56" font-size="12" text-anchor="middle">防 symlink 逃逸 + 507 预留空间守卫</text>
+    </g>
+    <rect x="36" y="470" width="928" height="38" rx="8" fill="#394DF2" stroke="none"/>
+    <text x="500.0" y="494" fill="#FDFCF9" font-size="13.5" text-anchor="middle" font-weight="600">支持先切换控制面、再按节点滚动替换 kstack-agent；全链路经 AgentHubSessionFencing.tla 形式化验证</text>
+  </g>
+</svg>

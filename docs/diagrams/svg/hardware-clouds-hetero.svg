@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490" role="img" aria-labelledby="title description">
+  <title id="title">HETEROGENEOUS COMPUTE · 7 ACCELERATORS, 7 CLOUDS &amp; K8S / SLURM</title>
+  <desc id="description">Unified accelerator abstraction + real cloud API protocols + IB/RoCEv2 topology &amp; full-mesh network bench</desc>
+  <rect width="1000" height="490" rx="14" fill="#F8F6F0"/>
+  <g font-family="Menlo, SFMono-Regular, Consolas, -apple-system, PingFang SC, sans-serif">
+    <rect x="36" y="24" width="928" height="42" rx="8" fill="#141413" stroke="none"/>
+    <text x="54" y="51" fill="#FDFCF9" font-size="18.5" text-anchor="start" font-weight="700">HETEROGENEOUS COMPUTE · 7 ACCELERATORS, 7 CLOUDS &amp; K8S / SLURM</text>
+    <text x="36" y="90" fill="#645F56" font-size="14" text-anchor="start">Unified accelerator abstraction + real cloud API protocols + IB/RoCEv2 topology &amp; full-mesh network bench</text>
+    <g>
+      <rect x="36" y="112" width="928" height="116" rx="8" fill="#141413" stroke="#141413" stroke-width="1.2"/>
+      <text x="500.0" y="155.0" fill="#FDFCF9" font-size="14.5" text-anchor="middle" font-weight="700">7-Vendor Hardware Accelerator Probe &amp; Health (accelerator_probe.k + gpu_probe.k)</text>
+      <text x="500.0" y="176.0" fill="#D4CDC0" font-size="12" text-anchor="middle">NVIDIA NVML v3 (32B stride · util/VRAM/temp/power/NVLink/MIG/foreign procs/dmesg XID) · Apple Metal FFI</text>
+      <text x="500.0" y="197.0" fill="#D4CDC0" font-size="12" text-anchor="middle">AMD ROCm (rocm-smi + DRM sysfs) · Huawei Ascend (npu-smi) · Hygon DCU · Baidu Kunlun XML · T-Head PPU</text>
+    </g>
+    <path d="M186 228V258" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="182,251 186,258 190,251" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M500 228V258" fill="none" stroke="#394DF2" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="496,251 500,258 504,251" fill="none" stroke="#394DF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M814 228V258" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="810,251 814,258 818,251" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="36" y="258" width="300" height="148" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="186.0" y="287.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">7 External GPU Cloud Providers</text>
+      <text x="186.0" y="308.0" fill="#645F56" font-size="12" text-anchor="middle">Aliyun (KeepCharging) · AutoDL</text>
+      <text x="186.0" y="329.0" fill="#645F56" font-size="12" text-anchor="middle">CompShare · DigitalOcean (GPU filter)</text>
+      <text x="186.0" y="350.0" fill="#645F56" font-size="12" text-anchor="middle">RunPod (SSH port parse) · Vast (offer_id)</text>
+      <text x="186.0" y="371.0" fill="#645F56" font-size="12" text-anchor="middle">ZStack (SHA-512 + HTTP 202 polling)</text>
+      <text x="186.0" y="392.0" fill="#645F56" font-size="12" text-anchor="middle">AEAD secrets at rest + ext_id guard</text>
+    </g>
+    <g>
+      <rect x="350" y="258" width="300" height="148" rx="8" fill="#FDFCF9" stroke="#394DF2" stroke-width="1.2"/>
+      <text x="500.0" y="287.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">External K8s &amp; Slurm HPC</text>
+      <text x="500.0" y="308.0" fill="#645F56" font-size="12" text-anchor="middle">K8s: idempotent Namespace -&gt; Secret</text>
+      <text x="500.0" y="329.0" fill="#645F56" font-size="12" text-anchor="middle">DaemonSet secretKeyRef (no plaintext)</text>
+      <text x="500.0" y="350.0" fill="#645F56" font-size="12" text-anchor="middle">Live /apply /remove &amp; node pools</text>
+      <text x="500.0" y="371.0" fill="#645F56" font-size="12" text-anchor="middle">Slurm: setup.sh / check.sh / enroll</text>
+      <text x="500.0" y="392.0" fill="#645F56" font-size="12" text-anchor="middle">Authenticated GPU node reporting</text>
+    </g>
+    <g>
+      <rect x="664" y="258" width="300" height="148" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="814.0" y="287.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">Network Topology &amp; RDMA Mesh Bench</text>
+      <text x="814.0" y="308.0" fill="#645F56" font-size="12" text-anchor="middle">Filters lo/veth/docker/br virtual NICs</text>
+      <text x="814.0" y="329.0" fill="#645F56" font-size="12" text-anchor="middle">Enumerates all IB HCA &amp; RoCEv2 GIDs</text>
+      <text x="814.0" y="350.0" fill="#645F56" font-size="12" text-anchor="middle">Full multi-node mesh 0 &lt;= i &lt; j &lt; N</text>
+      <text x="814.0" y="371.0" fill="#645F56" font-size="12" text-anchor="middle">Per-run port + rdma.bench.stop cleanup</text>
+      <text x="814.0" y="392.0" fill="#645F56" font-size="12" text-anchor="middle">Strict fail-closed, zero fake loopback</text>
+    </g>
+    <rect x="36" y="430" width="928" height="38" rx="8" fill="#394DF2" stroke="none"/>
+    <text x="500.0" y="454" fill="#FDFCF9" font-size="13.5" text-anchor="middle" font-weight="600">Real protocol drivers verified against independent contract mock servers — zero production mock fallbacks</text>
+  </g>
+</svg>

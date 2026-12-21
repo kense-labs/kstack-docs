@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title description">
+  <title id="title">KSTACK · PURE-K 4-LAYER DDD ARCHITECTURE &amp; 3-BINARY TOPOLOGY</title>
+  <desc id="description">stack-models control/data plane + kstack-agent node daemon + kstack-web console · 505 REAL endpoints</desc>
+  <rect width="1000" height="620" rx="14" fill="#F8F6F0"/>
+  <g font-family="Menlo, SFMono-Regular, Consolas, -apple-system, PingFang SC, sans-serif">
+    <rect x="36" y="24" width="928" height="42" rx="8" fill="#141413" stroke="none"/>
+    <text x="54" y="51" fill="#FDFCF9" font-size="18.5" text-anchor="start" font-weight="700">KSTACK · PURE-K 4-LAYER DDD ARCHITECTURE &amp; 3-BINARY TOPOLOGY</text>
+    <text x="36" y="90" fill="#645F56" font-size="14" text-anchor="start">stack-models control/data plane + kstack-agent node daemon + kstack-web console · 505 REAL endpoints</text>
+    <g>
+      <rect x="36" y="112" width="300" height="74" rx="8" fill="#FDFCF9" stroke="#394DF2" stroke-width="1.2"/>
+      <text x="186.0" y="134.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">OpenAI / Anthropic / MCP Clients</text>
+      <text x="186.0" y="155.0" fill="#645F56" font-size="12" text-anchor="middle">/v1/chat · /v1/responses · /v1/messages</text>
+      <text x="186.0" y="176.0" fill="#645F56" font-size="12" text-anchor="middle">/v1/realtime (WSS) · /v1/batches · /v1/mcp</text>
+    </g>
+    <g>
+      <rect x="350" y="112" width="300" height="74" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="500.0" y="134.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">kstack-web · Console UI &amp; Installer</text>
+      <text x="500.0" y="155.0" fill="#645F56" font-size="12" text-anchor="middle">52-route SPA · /install.sh · KAuth SSO</text>
+      <text x="500.0" y="176.0" fill="#645F56" font-size="12" text-anchor="middle">KPolicy RBAC · KBill billing receipts</text>
+    </g>
+    <g>
+      <rect x="664" y="112" width="300" height="74" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="814.0" y="134.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">Ops, CLI &amp; External Observability</text>
+      <text x="814.0" y="155.0" fill="#645F56" font-size="12" text-anchor="middle">Prometheus /metrics · OTLP Push</text>
+      <text x="814.0" y="176.0" fill="#645F56" font-size="12" text-anchor="middle">WebSocket POSIX PTY · Plugin Host</text>
+    </g>
+    <path d="M186 186V214" fill="none" stroke="#394DF2" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="182,207 186,214 190,207" fill="none" stroke="#394DF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M500 186V214" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="496,207 500,214 504,207" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M814 186V214" fill="none" stroke="#645F56" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="7 5"/>
+    <polyline points="810,207 814,214 818,207" fill="none" stroke="#645F56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="36" y="214" width="928" height="86" rx="8" fill="#141413" stroke="#141413" stroke-width="1.2"/>
+      <text x="500.0" y="242.0" fill="#FDFCF9" font-size="14.5" text-anchor="middle" font-weight="700">stack-models · Pure-K Control &amp; Data Plane Binary (HTTP Reactor + 16-Worker SSE Pool)</text>
+      <text x="500.0" y="263.0" fill="#D4CDC0" font-size="12" text-anchor="middle">Interfaces: model_api.k · rest_api_v1.k (402 routes) · v1_gateway.k (35 endpoints) · event_bus.k SSE</text>
+      <text x="500.0" y="284.0" fill="#D4CDC0" font-size="12" text-anchor="middle">Domain: model_fit · scheduler_plan · route_selector · sleep_wake · upstream_url · platform_token</text>
+    </g>
+    <path d="M186 300V328" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="182,321 186,328 190,321" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M500 300V328" fill="none" stroke="#394DF2" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="496,321 500,328 504,321" fill="none" stroke="#394DF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M814 300V328" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="810,321 814,328 818,321" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="36" y="328" width="300" height="102" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="186.0" y="354.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">Orchestration &amp; Distribution</text>
+      <text x="186.0" y="375.0" fill="#645F56" font-size="12" text-anchor="middle">engine_orchestrator.k (6 engines)</text>
+      <text x="186.0" y="396.0" fill="#645F56" font-size="12" text-anchor="middle">oci_registry.k (OCI v2 verified cache)</text>
+      <text x="186.0" y="417.0" fill="#645F56" font-size="12" text-anchor="middle">model_downloader.k · storage_ops.k (O(1))</text>
+    </g>
+    <g>
+      <rect x="350" y="328" width="300" height="102" rx="8" fill="#FDFCF9" stroke="#394DF2" stroke-width="1.2"/>
+      <text x="500.0" y="354.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">Agent Hub · Dual-Protocol Tunnel</text>
+      <text x="500.0" y="375.0" fill="#645F56" font-size="12" text-anchor="middle">/api/v1/agent/connect (MAX 256)</text>
+      <text x="500.0" y="396.0" fill="#645F56" font-size="12" text-anchor="middle">Auto-detect agent_mux (KM) &amp; Go yamux v0</text>
+      <text x="500.0" y="417.0" fill="#645F56" font-size="12" text-anchor="middle">54 streams/RPCs · P2P relay · Canary</text>
+    </g>
+    <g>
+      <rect x="664" y="328" width="300" height="102" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="814.0" y="354.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">Storage, Clouds &amp; Telemetry</text>
+      <text x="814.0" y="375.0" fill="#645F56" font-size="12" text-anchor="middle">SQLite WAL (0 dynamic SQL · 100-way)</text>
+      <text x="814.0" y="396.0" fill="#645F56" font-size="12" text-anchor="middle">7 Cloud APIs + K8s / Slurm enrollment</text>
+      <text x="814.0" y="417.0" fill="#645F56" font-size="12" text-anchor="middle">TSDB · Diag bundle · AI · AEAD secrets</text>
+    </g>
+    <path d="M186 430V458" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="182,451 186,458 190,451" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M500 430V458" fill="none" stroke="#394DF2" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="496,451 500,458 504,451" fill="none" stroke="#394DF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M814 430V458" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="810,451 814,458 818,451" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="36" y="458" width="300" height="82" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="186.0" y="484.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">6 Inference Engine Runtimes</text>
+      <text x="186.0" y="505.0" fill="#645F56" font-size="12" text-anchor="middle">vLLM · SGLang · llama.cpp · MindIE</text>
+      <text x="186.0" y="526.0" fill="#645F56" font-size="12" text-anchor="middle">kstack-embeddings · Diffusers (K3s/Docker)</text>
+    </g>
+    <g>
+      <rect x="350" y="458" width="300" height="82" rx="8" fill="#FDFCF9" stroke="#141413" stroke-width="1.2"/>
+      <text x="500.0" y="484.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">kstack-agent · 7 Accelerator Vendors</text>
+      <text x="500.0" y="505.0" fill="#645F56" font-size="12" text-anchor="middle">NVML v3 · Apple Metal · AMD ROCm</text>
+      <text x="500.0" y="526.0" fill="#645F56" font-size="12" text-anchor="middle">Ascend NPU · Hygon DCU · Kunlun · PPU</text>
+    </g>
+    <g>
+      <rect x="664" y="458" width="300" height="82" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="814.0" y="484.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">Multi-Cloud &amp; HPC Compute Fabric</text>
+      <text x="814.0" y="505.0" fill="#645F56" font-size="12" text-anchor="middle">Aliyun · AutoDL · CompShare · DO</text>
+      <text x="814.0" y="526.0" fill="#645F56" font-size="12" text-anchor="middle">RunPod · Vast · ZStack · K8s · Slurm</text>
+    </g>
+    <rect x="36" y="560" width="928" height="38" rx="8" fill="#394DF2" stroke="none"/>
+    <text x="500.0" y="584" fill="#FDFCF9" font-size="13.5" text-anchor="middle" font-weight="600">Zero reflection · Zero GC pauses · 34.7 MB steady RSS · 86 TLA+ specs · Drop-in replacement for Go KStack</text>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="564" viewBox="0 0 1000 564" role="img" aria-labelledby="title description">
+  <title id="title">调度引擎 · 显存拟合、多节点放置、让位抢占与休眠唤醒状态机</title>
+  <desc id="description">model_fit.k 自动估算 TP 与显存余量 · spread/pack/dedicated · 10 种 yield_policy · TLA+ 验证单飞唤醒</desc>
+  <rect width="1000" height="564" rx="14" fill="#F8F6F0"/>
+  <g font-family="Menlo, SFMono-Regular, Consolas, -apple-system, PingFang SC, sans-serif">
+    <rect x="36" y="24" width="928" height="42" rx="8" fill="#141413" stroke="none"/>
+    <text x="54" y="51" fill="#FDFCF9" font-size="18.5" text-anchor="start" font-weight="700">调度引擎 · 显存拟合、多节点放置、让位抢占与休眠唤醒状态机</text>
+    <text x="36" y="90" fill="#645F56" font-size="14" text-anchor="start">model_fit.k 自动估算 TP 与显存余量 · spread/pack/dedicated · 10 种 yield_policy · TLA+ 验证单飞唤醒</text>
+    <g>
+      <rect x="36" y="114" width="290" height="114" rx="8" fill="#FDFCF9" stroke="#141413" stroke-width="1.2"/>
+      <text x="181.0" y="146.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">1. 显存与并行拟合 (model_fit.k)</text>
+      <text x="181.0" y="167.0" fill="#645F56" font-size="12" text-anchor="middle">输入权重大小 / 精度 / 上下文长度</text>
+      <text x="181.0" y="188.0" fill="#645F56" font-size="12" text-anchor="middle">计算 required_gb + KV 开销 + 余量</text>
+      <text x="181.0" y="209.0" fill="#645F56" font-size="12" text-anchor="middle">自动推导 TP 度数与单卡显存需求</text>
+    </g>
+    <path d="M326 171H355" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="348,167 355,171 348,175" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="355" y="114" width="290" height="114" rx="8" fill="#FDFCF9" stroke="#394DF2" stroke-width="1.2"/>
+      <text x="500.0" y="146.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">2. 多节点放置 (scheduler_plan.k)</text>
+      <text x="500.0" y="167.0" fill="#645F56" font-size="12" text-anchor="middle">spread：优先最空闲节点均衡分散</text>
+      <text x="500.0" y="188.0" fill="#645F56" font-size="12" text-anchor="middle">pack：紧凑装箱减少集群显存碎片</text>
+      <text x="500.0" y="209.0" fill="#645F56" font-size="12" text-anchor="middle">dedicated：独享节点防邻居噪声</text>
+    </g>
+    <path d="M645 171H674" fill="none" stroke="#394DF2" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="667,167 674,171 667,175" fill="none" stroke="#394DF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="674" y="114" width="290" height="114" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="819.0" y="146.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">3. 让位与抢占 (yield_policy)</text>
+      <text x="819.0" y="167.0" fill="#645F56" font-size="12" text-anchor="middle">优先级排序 + 显存缺口最小牺牲者</text>
+      <text x="819.0" y="188.0" fill="#645F56" font-size="12" text-anchor="middle">支持 evict/sleep/preempt/yield_on_demand</text>
+      <text x="819.0" y="209.0" fill="#645F56" font-size="12" text-anchor="middle">严禁驱逐 yield_policy=none/never</text>
+    </g>
+    <path d="M500 228V260" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="496,253 500,260 504,253" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="36" y="260" width="210" height="108" rx="8" fill="#141413" stroke="#141413" stroke-width="1.2"/>
+      <text x="141.0" y="289.0" fill="#FDFCF9" font-size="14.5" text-anchor="middle" font-weight="700">AWAKE（在线运行）</text>
+      <text x="141.0" y="310.0" fill="#D4CDC0" font-size="12" text-anchor="middle">健康探针正常</text>
+      <text x="141.0" y="331.0" fill="#D4CDC0" font-size="12" text-anchor="middle">接管 /v1/* 流量</text>
+      <text x="141.0" y="352.0" fill="#D4CDC0" font-size="12" text-anchor="middle">支持 Cron 定时休眠</text>
+    </g>
+    <path d="M246 300H286" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="279,296 286,300 279,304" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="286" y="260" width="210" height="108" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="391.0" y="289.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">SLEEPING（休眠省显存）</text>
+      <text x="391.0" y="310.0" fill="#645F56" font-size="12" text-anchor="middle">调用引擎 /sleep 卸载</text>
+      <text x="391.0" y="331.0" fill="#645F56" font-size="12" text-anchor="middle">显存释放供高优任务</text>
+      <text x="391.0" y="352.0" fill="#645F56" font-size="12" text-anchor="middle">零常驻算力浪费</text>
+    </g>
+    <path d="M496 300H536" fill="none" stroke="#394DF2" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="529,296 536,300 529,304" fill="none" stroke="#394DF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="536" y="260" width="214" height="108" rx="8" fill="#FDFCF9" stroke="#394DF2" stroke-width="1.2"/>
+      <text x="643.0" y="289.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">WAKING（单飞唤醒中）</text>
+      <text x="643.0" y="310.0" fill="#645F56" font-size="12" text-anchor="middle">首请求原子置位 waking</text>
+      <text x="643.0" y="331.0" fill="#645F56" font-size="12" text-anchor="middle">并发请求挂起共享等待</text>
+      <text x="643.0" y="352.0" fill="#645F56" font-size="12" text-anchor="middle">250ms 退避探针轮询</text>
+    </g>
+    <path d="M750 300H790" fill="none" stroke="#394DF2" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="783,296 790,300 783,304" fill="none" stroke="#394DF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="790" y="260" width="174" height="108" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="877.0" y="289.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">RECOVERING</text>
+      <text x="877.0" y="310.0" fill="#645F56" font-size="12" text-anchor="middle">崩溃自动重建副本</text>
+      <text x="877.0" y="331.0" fill="#645F56" font-size="12" text-anchor="middle">镜像变更滚动替换</text>
+      <text x="877.0" y="352.0" fill="#645F56" font-size="12" text-anchor="middle">starting 自动探活</text>
+    </g>
+    <g>
+      <rect x="36" y="396" width="928" height="86" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="500.0" y="424.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">Waiter-Safe 形式化不变式（WakeSingleFlightWaiters.tla &amp; ReplicaHealthRecovery.tla）</text>
+      <text x="500.0" y="445.0" fill="#645F56" font-size="12" text-anchor="middle">• 同一部署并发到达 N 个请求时，仅触发 1 次底层 /wake_up；超时仅在 active_waiters == 0 时才回退 sleeping</text>
+      <text x="500.0" y="466.0" fill="#645F56" font-size="12" text-anchor="middle">• 后台协调循环自动扫描 starting / unhealthy / stopped / stale-image 实例，确保声明期望态与实际容器态最终一致</text>
+    </g>
+    <rect x="36" y="504" width="928" height="38" rx="8" fill="#394DF2" stroke="none"/>
+    <text x="500.0" y="528" fill="#FDFCF9" font-size="13.5" text-anchor="middle" font-weight="600">调度 · 放置 · 让位 · 休眠唤醒全链路由 8 套调度/生命周期 TLA+ 规格与 Z3 显存守恒定理联合守护</text>
+  </g>
+</svg>

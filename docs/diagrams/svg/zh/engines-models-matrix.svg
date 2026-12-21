@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="622" viewBox="0 0 1000 622" role="img" aria-labelledby="title description">
+  <title id="title">全模态模型生态与 6 大推理引擎统一编排矩阵</title>
+  <desc id="description">文本 · 深度推理 · 视觉 · 向量/重排 · 语音 · 图像/视频 -&gt; 自动参数映射与异构设备挂载</desc>
+  <rect width="1000" height="622" rx="14" fill="#F8F6F0"/>
+  <g font-family="Menlo, SFMono-Regular, Consolas, -apple-system, PingFang SC, sans-serif">
+    <rect x="36" y="24" width="928" height="42" rx="8" fill="#141413" stroke="none"/>
+    <text x="54" y="51" fill="#FDFCF9" font-size="18.5" text-anchor="start" font-weight="700">全模态模型生态与 6 大推理引擎统一编排矩阵</text>
+    <text x="36" y="90" fill="#645F56" font-size="14" text-anchor="start">文本 · 深度推理 · 视觉 · 向量/重排 · 语音 · 图像/视频 -&gt; 自动参数映射与异构设备挂载</text>
+    <g>
+      <rect x="36" y="112" width="224" height="96" rx="8" fill="#FDFCF9" stroke="#394DF2" stroke-width="1.2"/>
+      <text x="148.0" y="135.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">LLM &amp; 深度推理模型</text>
+      <text x="148.0" y="156.0" fill="#645F56" font-size="12" text-anchor="middle">Qwen2.5 / QwQ · DeepSeek-R1/V3</text>
+      <text x="148.0" y="177.0" fill="#645F56" font-size="12" text-anchor="middle">Llama 3.x · Mistral · Gemma</text>
+      <text x="148.0" y="198.0" fill="#645F56" font-size="12" text-anchor="middle">BF16 / FP8 / AWQ / GPTQ / GGUF</text>
+    </g>
+    <g>
+      <rect x="274" y="112" width="224" height="96" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="386.0" y="135.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">多模态 VLM 与视觉</text>
+      <text x="386.0" y="156.0" fill="#645F56" font-size="12" text-anchor="middle">Qwen2.5-VL · InternVL · LLaVA</text>
+      <text x="386.0" y="177.0" fill="#645F56" font-size="12" text-anchor="middle">图文理解 / 文档 OCR / 工具调用</text>
+      <text x="386.0" y="198.0" fill="#645F56" font-size="12" text-anchor="middle">/v1/chat · /v1/responses</text>
+    </g>
+    <g>
+      <rect x="512" y="112" width="224" height="96" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="624.0" y="135.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">Embedding &amp; Rerank</text>
+      <text x="624.0" y="156.0" fill="#645F56" font-size="12" text-anchor="middle">BAAI/bge-m3 · bge-reranker-v2</text>
+      <text x="624.0" y="177.0" fill="#645F56" font-size="12" text-anchor="middle">jina / e5 / gte 稠密与稀疏向量</text>
+      <text x="624.0" y="198.0" fill="#645F56" font-size="12" text-anchor="middle">/v1/embeddings · /v1/rerank</text>
+    </g>
+    <g>
+      <rect x="750" y="112" width="214" height="96" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="857.0" y="135.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">语音 · 图像 · 视频生成</text>
+      <text x="857.0" y="156.0" fill="#645F56" font-size="12" text-anchor="middle">Whisper Large V3 · CosyVoice</text>
+      <text x="857.0" y="177.0" fill="#645F56" font-size="12" text-anchor="middle">FLUX.1-dev / schnell · SDXL</text>
+      <text x="857.0" y="198.0" fill="#645F56" font-size="12" text-anchor="middle">/v1/audio/* · /v1/images · /v1/videos</text>
+    </g>
+    <path d="M148 208V238" fill="none" stroke="#394DF2" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="144,231 148,238 152,231" fill="none" stroke="#394DF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M386 208V238" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="382,231 386,238 390,231" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M624 208V238" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="620,231 624,238 628,231" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M857 208V238" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="853,231 857,238 861,231" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="36" y="238" width="300" height="102" rx="8" fill="#FDFCF9" stroke="#141413" stroke-width="1.2"/>
+      <text x="186.0" y="264.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">vLLM（通用高吞吐主力）</text>
+      <text x="186.0" y="285.0" fill="#645F56" font-size="12" text-anchor="middle">PagedAttention · 连续批处理 · FP8</text>
+      <text x="186.0" y="306.0" fill="#645F56" font-size="12" text-anchor="middle">TP/PP + Ray 多节点 · 两阶段 PD 分离</text>
+      <text x="186.0" y="327.0" fill="#645F56" font-size="12" text-anchor="middle">--tensor-parallel-size · --max-model-len</text>
+    </g>
+    <g>
+      <rect x="350" y="238" width="300" height="102" rx="8" fill="#FDFCF9" stroke="#394DF2" stroke-width="1.2"/>
+      <text x="500.0" y="264.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">SGLang（RadixAttention &amp; 并发 PD）</text>
+      <text x="500.0" y="285.0" fill="#645F56" font-size="12" text-anchor="middle">前缀 KV 复用 · 结构化输出加速</text>
+      <text x="500.0" y="306.0" fill="#645F56" font-size="12" text-anchor="middle">Bootstrap Room 并发 PD 分离</text>
+      <text x="500.0" y="327.0" fill="#645F56" font-size="12" text-anchor="middle">--tp · --context-length · Whisper/LLM</text>
+    </g>
+    <g>
+      <rect x="664" y="238" width="300" height="102" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="814.0" y="264.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">llama.cpp（GGUF 边缘与混合算力）</text>
+      <text x="814.0" y="285.0" fill="#645F56" font-size="12" text-anchor="middle">Q4_K_M / Q8_0 极低显存部署</text>
+      <text x="814.0" y="306.0" fill="#645F56" font-size="12" text-anchor="middle">Apple Metal / CPU / NVIDIA 通用</text>
+      <text x="814.0" y="327.0" fill="#645F56" font-size="12" text-anchor="middle">--ctx-size · 零 Python 极速冷启</text>
+    </g>
+    <g>
+      <rect x="36" y="354" width="300" height="96" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="186.0" y="377.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">华为昇腾 MindIE</text>
+      <text x="186.0" y="398.0" fill="#645F56" font-size="12" text-anchor="middle">原生适配昇腾 910B/910C NPU</text>
+      <text x="186.0" y="419.0" fill="#645F56" font-size="12" text-anchor="middle">自动挂载 /dev/davinci0 &amp; CANN</text>
+      <text x="186.0" y="440.0" fill="#645F56" font-size="12" text-anchor="middle">无 vLLM 参数污染的独立启动器</text>
+    </g>
+    <g>
+      <rect x="350" y="354" width="300" height="96" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="500.0" y="377.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">kstack-embeddings</text>
+      <text x="500.0" y="398.0" fill="#645F56" font-size="12" text-anchor="middle">纯 K / 轻量向量与重排专用引擎</text>
+      <text x="500.0" y="419.0" fill="#645F56" font-size="12" text-anchor="middle">极低内存占用，支持 CPU/GPU/Metal</text>
+      <text x="500.0" y="440.0" fill="#645F56" font-size="12" text-anchor="middle">原生兼容 /v1/embeddings &amp; /v1/rerank</text>
+    </g>
+    <g>
+      <rect x="664" y="354" width="300" height="96" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="814.0" y="377.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">Diffusers（文生图与视频）</text>
+      <text x="814.0" y="398.0" fill="#645F56" font-size="12" text-anchor="middle">FLUX.1 / SD3 / 视频扩散管线</text>
+      <text x="814.0" y="419.0" fill="#645F56" font-size="12" text-anchor="middle">对接 /v1/images/generations &amp; edits</text>
+      <text x="814.0" y="440.0" fill="#645F56" font-size="12" text-anchor="middle">与 /v1/videos 生命周期跟踪协同</text>
+    </g>
+    <path d="M500 450V476" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="496,469 500,476 504,469" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="36" y="476" width="928" height="66" rx="8" fill="#141413" stroke="#141413" stroke-width="1.2"/>
+      <text x="500.0" y="-316.0" fill="#FDFCF9" font-size="14.5" text-anchor="middle" font-weight="700">统一容器编排层：Docker · Podman · K3s (hostPath 模型卷) · KRun · 远程 Agent RPC</text>
+      <text x="500.0" y="-295.0" fill="#D4CDC0" font-size="12" text-anchor="middle">自</text>
+      <text x="500.0" y="-274.0" fill="#D4CDC0" font-size="12" text-anchor="middle">动</text>
+      <text x="500.0" y="-253.0" fill="#D4CDC0" font-size="12" text-anchor="middle">按</text>
+      <text x="500.0" y="-232.0" fill="#D4CDC0" font-size="12" text-anchor="middle">节</text>
+      <text x="500.0" y="-211.0" fill="#D4CDC0" font-size="12" text-anchor="middle">点</text>
+      <text x="500.0" y="-190.0" fill="#D4CDC0" font-size="12" text-anchor="middle">加</text>
+      <text x="500.0" y="-169.0" fill="#D4CDC0" font-size="12" text-anchor="middle">速</text>
+      <text x="500.0" y="-148.0" fill="#D4CDC0" font-size="12" text-anchor="middle">卡</text>
+      <text x="500.0" y="-127.0" fill="#D4CDC0" font-size="12" text-anchor="middle">厂</text>
+      <text x="500.0" y="-106.0" fill="#D4CDC0" font-size="12" text-anchor="middle">商</text>
+      <text x="500.0" y="-85.0" fill="#D4CDC0" font-size="12" text-anchor="middle">注</text>
+      <text x="500.0" y="-64.0" fill="#D4CDC0" font-size="12" text-anchor="middle">入</text>
+      <text x="500.0" y="-43.0" fill="#D4CDC0" font-size="12" text-anchor="middle">设</text>
+      <text x="500.0" y="-22.0" fill="#D4CDC0" font-size="12" text-anchor="middle">备</text>
+      <text x="500.0" y="-1.0" fill="#D4CDC0" font-size="12" text-anchor="middle">挂</text>
+      <text x="500.0" y="20.0" fill="#D4CDC0" font-size="12" text-anchor="middle">载</text>
+      <text x="500.0" y="41.0" fill="#D4CDC0" font-size="12" text-anchor="middle">（</text>
+      <text x="500.0" y="62.0" fill="#D4CDC0" font-size="12" text-anchor="middle">N</text>
+      <text x="500.0" y="83.0" fill="#D4CDC0" font-size="12" text-anchor="middle">V</text>
+      <text x="500.0" y="104.0" fill="#D4CDC0" font-size="12" text-anchor="middle">I</text>
+      <text x="500.0" y="125.0" fill="#D4CDC0" font-size="12" text-anchor="middle">D</text>
+      <text x="500.0" y="146.0" fill="#D4CDC0" font-size="12" text-anchor="middle">I</text>
+      <text x="500.0" y="167.0" fill="#D4CDC0" font-size="12" text-anchor="middle">A</text>
+      <text x="500.0" y="188.0" fill="#D4CDC0" font-size="12" text-anchor="middle"> </text>
+      <text x="500.0" y="209.0" fill="#D4CDC0" font-size="12" text-anchor="middle">-</text>
+      <text x="500.0" y="230.0" fill="#D4CDC0" font-size="12" text-anchor="middle">-</text>
+      <text x="500.0" y="251.0" fill="#D4CDC0" font-size="12" text-anchor="middle">g</text>
+      <text x="500.0" y="272.0" fill="#D4CDC0" font-size="12" text-anchor="middle">p</text>
+      <text x="500.0" y="293.0" fill="#D4CDC0" font-size="12" text-anchor="middle">u</text>
+      <text x="500.0" y="314.0" fill="#D4CDC0" font-size="12" text-anchor="middle">s</text>
+      <text x="500.0" y="335.0" fill="#D4CDC0" font-size="12" text-anchor="middle"> </text>
+      <text x="500.0" y="356.0" fill="#D4CDC0" font-size="12" text-anchor="middle">·</text>
+      <text x="500.0" y="377.0" fill="#D4CDC0" font-size="12" text-anchor="middle"> </text>
+      <text x="500.0" y="398.0" fill="#D4CDC0" font-size="12" text-anchor="middle">A</text>
+      <text x="500.0" y="419.0" fill="#D4CDC0" font-size="12" text-anchor="middle">M</text>
+      <text x="500.0" y="440.0" fill="#D4CDC0" font-size="12" text-anchor="middle">D</text>
+      <text x="500.0" y="461.0" fill="#D4CDC0" font-size="12" text-anchor="middle">/</text>
+      <text x="500.0" y="482.0" fill="#D4CDC0" font-size="12" text-anchor="middle">H</text>
+      <text x="500.0" y="503.0" fill="#D4CDC0" font-size="12" text-anchor="middle">y</text>
+      <text x="500.0" y="524.0" fill="#D4CDC0" font-size="12" text-anchor="middle">g</text>
+      <text x="500.0" y="545.0" fill="#D4CDC0" font-size="12" text-anchor="middle">o</text>
+      <text x="500.0" y="566.0" fill="#D4CDC0" font-size="12" text-anchor="middle">n</text>
+      <text x="500.0" y="587.0" fill="#D4CDC0" font-size="12" text-anchor="middle"> </text>
+      <text x="500.0" y="608.0" fill="#D4CDC0" font-size="12" text-anchor="middle">/</text>
+      <text x="500.0" y="629.0" fill="#D4CDC0" font-size="12" text-anchor="middle">d</text>
+      <text x="500.0" y="650.0" fill="#D4CDC0" font-size="12" text-anchor="middle">e</text>
+      <text x="500.0" y="671.0" fill="#D4CDC0" font-size="12" text-anchor="middle">v</text>
+      <text x="500.0" y="692.0" fill="#D4CDC0" font-size="12" text-anchor="middle">/</text>
+      <text x="500.0" y="713.0" fill="#D4CDC0" font-size="12" text-anchor="middle">k</text>
+      <text x="500.0" y="734.0" fill="#D4CDC0" font-size="12" text-anchor="middle">f</text>
+      <text x="500.0" y="755.0" fill="#D4CDC0" font-size="12" text-anchor="middle">d</text>
+      <text x="500.0" y="776.0" fill="#D4CDC0" font-size="12" text-anchor="middle">+</text>
+      <text x="500.0" y="797.0" fill="#D4CDC0" font-size="12" text-anchor="middle">/</text>
+      <text x="500.0" y="818.0" fill="#D4CDC0" font-size="12" text-anchor="middle">d</text>
+      <text x="500.0" y="839.0" fill="#D4CDC0" font-size="12" text-anchor="middle">e</text>
+      <text x="500.0" y="860.0" fill="#D4CDC0" font-size="12" text-anchor="middle">v</text>
+      <text x="500.0" y="881.0" fill="#D4CDC0" font-size="12" text-anchor="middle">/</text>
+      <text x="500.0" y="902.0" fill="#D4CDC0" font-size="12" text-anchor="middle">d</text>
+      <text x="500.0" y="923.0" fill="#D4CDC0" font-size="12" text-anchor="middle">r</text>
+      <text x="500.0" y="944.0" fill="#D4CDC0" font-size="12" text-anchor="middle">i</text>
+      <text x="500.0" y="965.0" fill="#D4CDC0" font-size="12" text-anchor="middle"> </text>
+      <text x="500.0" y="986.0" fill="#D4CDC0" font-size="12" text-anchor="middle">·</text>
+      <text x="500.0" y="1007.0" fill="#D4CDC0" font-size="12" text-anchor="middle"> </text>
+      <text x="500.0" y="1028.0" fill="#D4CDC0" font-size="12" text-anchor="middle">A</text>
+      <text x="500.0" y="1049.0" fill="#D4CDC0" font-size="12" text-anchor="middle">s</text>
+      <text x="500.0" y="1070.0" fill="#D4CDC0" font-size="12" text-anchor="middle">c</text>
+      <text x="500.0" y="1091.0" fill="#D4CDC0" font-size="12" text-anchor="middle">e</text>
+      <text x="500.0" y="1112.0" fill="#D4CDC0" font-size="12" text-anchor="middle">n</text>
+      <text x="500.0" y="1133.0" fill="#D4CDC0" font-size="12" text-anchor="middle">d</text>
+      <text x="500.0" y="1154.0" fill="#D4CDC0" font-size="12" text-anchor="middle"> </text>
+      <text x="500.0" y="1175.0" fill="#D4CDC0" font-size="12" text-anchor="middle">/</text>
+      <text x="500.0" y="1196.0" fill="#D4CDC0" font-size="12" text-anchor="middle">d</text>
+      <text x="500.0" y="1217.0" fill="#D4CDC0" font-size="12" text-anchor="middle">e</text>
+      <text x="500.0" y="1238.0" fill="#D4CDC0" font-size="12" text-anchor="middle">v</text>
+      <text x="500.0" y="1259.0" fill="#D4CDC0" font-size="12" text-anchor="middle">/</text>
+      <text x="500.0" y="1280.0" fill="#D4CDC0" font-size="12" text-anchor="middle">d</text>
+      <text x="500.0" y="1301.0" fill="#D4CDC0" font-size="12" text-anchor="middle">a</text>
+      <text x="500.0" y="1322.0" fill="#D4CDC0" font-size="12" text-anchor="middle">v</text>
+      <text x="500.0" y="1343.0" fill="#D4CDC0" font-size="12" text-anchor="middle">i</text>
+      <text x="500.0" y="1364.0" fill="#D4CDC0" font-size="12" text-anchor="middle">n</text>
+      <text x="500.0" y="1385.0" fill="#D4CDC0" font-size="12" text-anchor="middle">c</text>
+      <text x="500.0" y="1406.0" fill="#D4CDC0" font-size="12" text-anchor="middle">i</text>
+      <text x="500.0" y="1427.0" fill="#D4CDC0" font-size="12" text-anchor="middle">）</text>
+    </g>
+    <rect x="36" y="562" width="928" height="38" rx="8" fill="#394DF2" stroke="none"/>
+    <text x="500.0" y="586" fill="#FDFCF9" font-size="13.5" text-anchor="middle" font-weight="600">从 4 GB 轻量 Embedding 到千亿参数多机 Ray/PD 集群，一套声明式模板统一编排</text>
+  </g>
+</svg>

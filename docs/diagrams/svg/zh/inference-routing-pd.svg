@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570" role="img" aria-labelledby="title description">
+  <title id="title">推理数据面 · 副本级智能路由、HRW 前缀缓存与 PD 分离流水线</title>
+  <desc id="description">真 Chunked SSE 逐 Token 透传 · 独立 16-Worker 池零 Reactor 阻塞 · vLLM / SGLang 双模式 PD 分离</desc>
+  <rect width="1000" height="570" rx="14" fill="#F8F6F0"/>
+  <g font-family="Menlo, SFMono-Regular, Consolas, -apple-system, PingFang SC, sans-serif">
+    <rect x="36" y="24" width="928" height="42" rx="8" fill="#141413" stroke="none"/>
+    <text x="54" y="51" fill="#FDFCF9" font-size="18.5" text-anchor="start" font-weight="700">推理数据面 · 副本级智能路由、HRW 前缀缓存与 PD 分离流水线</text>
+    <text x="36" y="90" fill="#645F56" font-size="14" text-anchor="start">真 Chunked SSE 逐 Token 透传 · 独立 16-Worker 池零 Reactor 阻塞 · vLLM / SGLang 双模式 PD 分离</text>
+    <g>
+      <rect x="36" y="114" width="180" height="90" rx="8" fill="#FDFCF9" stroke="#141413" stroke-width="1.2"/>
+      <text x="126.0" y="134.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">1. 请求接入与鉴权</text>
+      <text x="126.0" y="155.0" fill="#645F56" font-size="12" text-anchor="middle">API Key / Argon2id</text>
+      <text x="126.0" y="176.0" fill="#645F56" font-size="12" text-anchor="middle">Priority &amp; Restricted</text>
+      <text x="126.0" y="197.0" fill="#645F56" font-size="12" text-anchor="middle">剥离伪造 kv_transfer</text>
+    </g>
+    <path d="M216 159H244" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="237,155 244,159 237,163" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="244" y="114" width="210" height="90" rx="8" fill="#FDFCF9" stroke="#394DF2" stroke-width="1.2"/>
+      <text x="349.0" y="134.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">2. Wake-on-Request</text>
+      <text x="349.0" y="155.0" fill="#645F56" font-size="12" text-anchor="middle">休眠态单飞唤醒</text>
+      <text x="349.0" y="176.0" fill="#645F56" font-size="12" text-anchor="middle">等待就绪 (默认 120s)</text>
+      <text x="349.0" y="197.0" fill="#645F56" font-size="12" text-anchor="middle">Waiter-Safe 超时防回退</text>
+    </g>
+    <path d="M454 159H482" fill="none" stroke="#394DF2" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="475,155 482,159 475,163" fill="none" stroke="#394DF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="482" y="114" width="224" height="90" rx="8" fill="#FDFCF9" stroke="#141413" stroke-width="1.2"/>
+      <text x="594.0" y="134.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">3. 副本路由决策引擎</text>
+      <text x="594.0" y="155.0" fill="#645F56" font-size="12" text-anchor="middle">round_robin (原子无锁)</text>
+      <text x="594.0" y="176.0" fill="#645F56" font-size="12" text-anchor="middle">least_load (实时 in_flight)</text>
+      <text x="594.0" y="197.0" fill="#645F56" font-size="12" text-anchor="middle">prefix_cache (HRW 4096B)</text>
+    </g>
+    <path d="M706 159H734" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="727,155 734,159 727,163" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="734" y="114" width="230" height="90" rx="8" fill="#FDFCF9" stroke="#D4CDC0" stroke-width="1.2"/>
+      <text x="849.0" y="134.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">4. DNS SSRF 二次防线</text>
+      <text x="849.0" y="155.0" fill="#645F56" font-size="12" text-anchor="middle">全解析 IP 策略校验</text>
+      <text x="849.0" y="176.0" fill="#645F56" font-size="12" text-anchor="middle">connect_ip 绑定直连</text>
+      <text x="849.0" y="197.0" fill="#645F56" font-size="12" text-anchor="middle">TLS 1.3 + Pre-send 容错</text>
+    </g>
+    <path d="M594 204V236" fill="none" stroke="#394DF2" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="590,229 594,236 598,229" fill="none" stroke="#394DF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="36" y="236" width="444" height="128" rx="8" fill="#FDFCF9" stroke="#394DF2" stroke-width="1.2"/>
+      <text x="258.0" y="275.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">模式 A · vLLM 两阶段 PD 分离 (Sequential KV Handoff)</text>
+      <text x="258.0" y="296.0" fill="#645F56" font-size="12" text-anchor="middle">① Prefill 节点：强制 max_tokens=1 + kv_transfer_params.do_remote_decode=true</text>
+      <text x="258.0" y="317.0" fill="#645F56" font-size="12" text-anchor="middle">② 提取响应 kv_transfer_params（4xx 透传不误吞）</text>
+      <text x="258.0" y="338.0" fill="#645F56" font-size="12" text-anchor="middle">③ Decode 节点：注入 kv_transfer_params 零冗余计算直出 SSE 流</text>
+    </g>
+    <g>
+      <rect x="520" y="236" width="444" height="128" rx="8" fill="#FDFCF9" stroke="#141413" stroke-width="1.2"/>
+      <text x="742.0" y="275.0" fill="#141413" font-size="14.5" text-anchor="middle" font-weight="700">模式 B · SGLang 并发 PD 分离 (Bootstrap Room)</text>
+      <text x="742.0" y="296.0" fill="#645F56" font-size="12" text-anchor="middle">① 生成全局唯一 bootstrap_room + Prefill bootstrap_host/port</text>
+      <text x="742.0" y="317.0" fill="#645F56" font-size="12" text-anchor="middle">② 后台线程 sglang_prefill_worker 并发触发 Prefill</text>
+      <text x="742.0" y="338.0" fill="#645F56" font-size="12" text-anchor="middle">③ 主流同步发送 Decode 经 RDMA/Mooncake/Nixl 直拉 KV Cache</text>
+    </g>
+    <path d="M258 364V396" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="254,389 258,396 262,389" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M742 364V396" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="738,389 742,396 746,389" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="36" y="396" width="928" height="92" rx="8" fill="#141413" stroke="#141413" stroke-width="1.2"/>
+      <text x="500.0" y="427.0" fill="#FDFCF9" font-size="14.5" text-anchor="middle" font-weight="700">5. 独立 16-Worker SSE 透传池 · 实时观测与计费闭环</text>
+      <text x="500.0" y="448.0" fill="#D4CDC0" font-size="12" text-anchor="middle">增量 RFC 9112 Chunked 解码 · 2 MiB 行上限 · 自动注入 stream_options.include_usage</text>
+      <text x="500.0" y="469.0" fill="#D4CDC0" font-size="12" text-anchor="middle">支持 /v1/chat/completions · /v1/responses · /v1/messages · 实时采集 TTFT / TPOT / Token 用量 -&gt; TSDB &amp; KBill</text>
+    </g>
+    <rect x="36" y="510" width="928" height="38" rx="8" fill="#394DF2" stroke="none"/>
+    <text x="500.0" y="534" fill="#FDFCF9" font-size="13.5" text-anchor="middle" font-weight="600">实测 SSE 首包转发开销 1.5 ms · 24 路并发 + 8 路中途中止 TCP RST 零泄漏 · 非幂等 POST 绝不发包后误重试</text>
+  </g>
+</svg>
