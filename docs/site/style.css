@@ -34,12 +34,6 @@ html[data-theme="light"],
   --doc-type: oklch(46% 0.15 255);
   --shadow-resting: 0 1px 2px rgb(0 0 0 / 0.035);
   --shadow-raised: 0 6px 18px rgb(0 0 0 / 0.065), 0 1px 3px rgb(0 0 0 / 0.035);
-  --klang-stem: #18181b;
-  --klang-cap: #52525b;
-  --klang-wing-top: #3f3f46;
-  --klang-wing-bot: #09090b;
-  --klang-fold: #000000;
-  --klang-spark: #ffffff;
 }
 
 html[data-theme="dark"],
@@ -76,12 +70,6 @@ html[data-theme="dark"],
   --doc-type: oklch(78% 0.11 240);
   --shadow-resting: 0 1px 2px rgb(0 0 0 / 0.35);
   --shadow-raised: 0 8px 22px rgb(0 0 0 / 0.45);
-  --klang-stem: #52525b;
-  --klang-cap: #a1a1aa;
-  --klang-wing-top: #71717a;
-  --klang-wing-bot: #3f3f46;
-  --klang-fold: #18181b;
-  --klang-spark: #ffffff;
 }
 
 /* Accent presets matching KUI shell/palette.rs 1:1 */
@@ -279,6 +267,7 @@ header.topbar {
 .brand-split > a {
   display: inline-flex;
   align-items: center;
+  gap: 0.44rem;
   color: var(--ink);
   text-decoration: none;
   line-height: 1;
@@ -947,10 +936,8 @@ html[data-theme="dark"] .kense-mega-panel {
   .topbar .actions { gap: 0.25rem; }
   .topbar[data-kense-topbar] .company-nav { padding: 2px 3px; }
   .topbar[data-kense-topbar] .company-nav-trigger { padding: 0 7px; gap: 3px; }
-  html[lang="en"] .topbar .wordmark,
-  html[data-lang="en"] .topbar .wordmark,
-  html[lang="en"] .topbar .brand-product,
-  html[data-lang="en"] .topbar .brand-product { display: none; }
+  html[lang="en"] .topbar .brand-wordmark > span:last-child,
+  html[data-lang="en"] .topbar .brand-wordmark > span:last-child { display: none; }
   .controls { gap: 4px; }
   .controls .accent-picker { display: none; }
   .controls [data-lang-label] { display: none; }
