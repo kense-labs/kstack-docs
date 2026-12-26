@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(SITE))
 if SITE not in sys.path:
     sys.path.insert(0, SITE)
 
-from kense_nav import render_brand_split, render_unified_footer, render_unified_topnav
+from kense_nav import minify_css, optimize_html_perf, PERF_EXTRA_CSS, render_brand_split, render_unified_footer, render_unified_topnav
 from kui_shell import render_actions, render_topnav_island
 from landing import (
     render_guide_bot,
@@ -423,6 +423,7 @@ def apply_kui_chrome(out_path, root, out_url, src_rel, groups):
     raw = raw.replace("<!--KUI_BODY_CLASS-->", " home-readme-body" if is_home else "")
     raw = raw.replace("<!--KUI_PAGER-->", "" if is_home else render_pager(root, out_url, groups))
     raw = raw.replace("<!--KUI_FOOTER-->", render_landing_footer(root, zh_mode, src_rel) if is_home else doc_footer)
+    raw = optimize_html_perf(raw)
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(raw)
 
@@ -586,7 +587,13 @@ def main():
         return hashlib.sha256(open(path, "rb").read()).hexdigest()[:10]
 
     for asset in ("style.css", "site.js", "search.js"):
-        shutil.copy2(os.path.join(SITE, asset), os.path.join(out_dir, asset))
+        if asset == "style.css":
+            with open(os.path.join(SITE, asset), encoding="utf-8") as _f:
+                _css = minify_css(_f.read()) + PERF_EXTRA_CSS
+            with open(os.path.join(out_dir, asset), "w", encoding="utf-8") as _f:
+                _f.write(_css)
+        else:
+            shutil.copy2(os.path.join(SITE, asset), os.path.join(out_dir, asset))
 
     import generate_search
     search_file = generate_search.build_index(out_dir)
