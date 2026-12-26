@@ -1,6 +1,7 @@
 """Clean KUI topbar shell and appearance controls for KStack documentation."""
 
 import html
+from kense_nav import render_unified_topnav
 
 PRESETS = [
     ("neutral", "Neutral", "中性", 0x000000, 0xFFFFFF),
@@ -41,7 +42,7 @@ def _bi_span(zh, zh_text, en_text, cls=""):
 
 
 def render_topnav_island(root, out_url, zh_mode, topnav_items):
-    return ""
+    return render_unified_topnav(zh_mode)
 
 
 def render_actions(root, out_url, zh_mode, has_pair, en_href, zh_href):

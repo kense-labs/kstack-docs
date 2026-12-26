@@ -1,3 +1,4 @@
+from kense_nav import render_unified_footer
 """Full-stack GPU compute & AI inference landing page generator for KStack (KUI monochrome craft + FLIP scroll-morphing spotlight)."""
 import html
 import re
@@ -973,75 +974,4 @@ def render_spec_close():
 
 
 def render_landing_footer(root, zh, source_rel):
-    doc_base = f"{root}docs/zh/" if zh else f"{root}docs/"
-    docs_home = f"{doc_base}index.html"
-    qs = f"{doc_base}quickstart.html"
-    arch = f"{doc_base}architecture.html"
-    models = f"{doc_base}models.html"
-    engines = f"{doc_base}engines.html"
-    strat = f"{doc_base}strategies.html"
-    gw = f"{doc_base}gateway.html"
-    hw = f"{doc_base}hardware-and-clouds.html"
-    feat = f"{doc_base}features.html"
-    diag = f"{doc_base}diagrams.html"
-    ver = f"{doc_base}verification.html"
-    parity = f"{root}PARITY_MATRIX.html"
-    return f"""<footer class="k-company-footer k-bounds">
-  <div class="k-footer-card">
-    <div class="k-footer-grid">
-      <div class="k-footer-brand">
-        <a class="k-footer-lockup" href="{root}{"README.zh-CN.html" if zh else "index.html"}">
-          <svg width="22" height="22" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-            <defs>
-              <clipPath id="kense-bars-footer">
-                <path d="M42.2 12.8H48.4L62.2 31.1L56.7 36.3L38.1 16.9L41.4 13.4Z"/>
-                <path d="M55.3 12.8H65.1L72.9 22.8L66.5 27.9L55.3 13.5Z"/>
-                <path d="M71.8 12.8H84.1L76.5 18.9L71.8 12.8Z"/>
-              </clipPath>
-            </defs>
-            <path fill="currentColor" d="M33.8 14.6V46.7L47.0 35.8L52.2 41.3L38.0 54.0H57.4L85.8 86.4H57.3L34.0 61.2V72.5L17.6 86.8H14.2V34.0Z"/>
-            <g fill="currentColor">
-              <path d="M42.2 12.8H48.4L62.2 31.1L56.7 36.3L38.1 16.9L41.4 13.4Z"/>
-              <path d="M55.3 12.8H65.1L72.9 22.8L66.5 27.9L55.3 13.5Z"/>
-              <path d="M71.8 12.8H84.1L76.5 18.9L71.8 12.8Z"/>
-            </g>
-            <path clip-path="url(#kense-bars-footer)" fill="#4D60FD" d="M36 11H86V14.2C83.2 14.2 81.8 14.8 79.8 14.5C77.5 14.1 76.2 13.0 74.0 15.2C71.8 17.4 69.2 17.0 66.8 15.7C64.2 14.4 62.2 16.2 60.0 20.1C57.6 24.0 54.4 16.4 50.8 17.2C47.5 17.9 45.2 21.2 41.8 21.1C39.2 21.0 37.2 18.2 36 16.5Z"/>
-          </svg>
-          <span>KStack</span>
-        </a>
-        <p>{_t(zh, "100% 纯 K GPU 算力调度、多引擎编排与全模态 AI 推理平台，经 86 套 TLA+ 与 48 项 Z3 形式化验证。", "100% Pure-K GPU compute orchestration and multi-modal AI inference platform, formally verified with 86 TLA+ specs and 48 Z3 proofs.")}</p>
-      </div>
-      <div class="k-footer-col">
-        <h3>{_t(zh, "架构与入门", "Architecture & Start")}</h3>
-        <ul>
-          <li><a href="{docs_home}">{_t(zh, "文档总览", "Documentation Index")}</a></li>
-          <li><a href="{qs}">{_t(zh, "快速部署与平滑迁移", "Quick Start & Cutover")}</a></li>
-          <li><a href="{arch}">{_t(zh, "系统架构设计", "System Architecture")}</a></li>
-          <li><a href="{diag}">{_t(zh, "7 张矢量架构图解", "7 Vector Diagrams")}</a></li>
-        </ul>
-      </div>
-      <div class="k-footer-col">
-        <h3>{_t(zh, "模型、引擎与策略", "Models, Engines & Routing")}</h3>
-        <ul>
-          <li><a href="{models}">{_t(zh, "全模态模型生态", "Model Ecosystem")}</a></li>
-          <li><a href="{engines}">{_t(zh, "6 大推理引擎编排", "6 Inference Engines")}</a></li>
-          <li><a href="{strat}">{_t(zh, "推理策略、路由与 PD 分离", "Routing, PD & Scheduling")}</a></li>
-          <li><a href="{gw}">{_t(zh, "OpenAI /v1/* 数据面", "OpenAI /v1/* Data Plane")}</a></li>
-        </ul>
-      </div>
-      <div class="k-footer-col">
-        <h3>{_t(zh, "算力、能力与验证", "Compute, Ops & Proofs")}</h3>
-        <ul>
-          <li><a href="{hw}">{_t(zh, "7 加速卡 · 7 云 · K8s/Slurm", "7 Accelerators · 7 Clouds")}</a></li>
-          <li><a href="{feat}">{_t(zh, "存储、观测、终端与插件", "Storage, Obs, PTY & Plugins")}</a></li>
-          <li><a href="{ver}">{_t(zh, "86 TLA+ · 48 Z3 · 100% E2E", "Formal Proofs & Benchmarks")}</a></li>
-          <li><a href="{parity}">{_t(zh, "514 项协议对齐矩阵", "514-Item Parity Matrix")}</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="k-footer-legal">
-      <span>© KStack · Kense Labs</span>
-      <a href="{docs_home}">{_t(zh, "KStack 官方文档", "KStack Documentation")}</a>
-    </div>
-  </div>
-</footer>"""
+    return render_unified_footer(zh)
